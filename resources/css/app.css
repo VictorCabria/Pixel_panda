@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Fredoka', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-display: 'Pacifico', 'Fredoka', cursive;
+
+    --color-ink: #44612a;
+    --color-ink-soft: #5d6649;
+    --color-cream: #fffdf6;
+
+    --color-sky-100: #eaf3ff;
+    --color-sky-200: #cfe2fb;
+
+    --color-leaf-100: #eef8de;
+    --color-leaf-300: #b9e07e;
+    --color-leaf-400: #9bd15a;
+    --color-leaf-500: #84c043;
+    --color-leaf-600: #6aa52c;
+
+    --color-lilac-100: #f1ebfc;
+    --color-lilac-300: #cdbdf3;
+    --color-lilac-500: #a98bdf;
+    --color-lilac-600: #8f6fd0;
+
+    --color-rose-100: #fdebf1;
+    --color-rose-300: #f8bfd0;
+    --color-rose-500: #ec86a6;
+    --color-rose-600: #dc6a8e;
+
+    --color-butter-100: #fff6dc;
+    --color-butter-300: #fde49a;
+    --color-butter-500: #f2c534;
+    --color-butter-600: #ddae17;
+
+    --shadow-soft: 0 10px 30px -12px rgb(80 110 40 / 0.35);
+}
+
+/*
+ * Category themes: a single set of semantic tokens per category so components
+ * never need dynamically-built Tailwind class names.
+ */
+@layer base {
+    [data-theme='lilac'] {
+        --accent: var(--color-lilac-500);
+        --accent-strong: var(--color-lilac-600);
+        --accent-soft: var(--color-lilac-100);
+        --accent-border: var(--color-lilac-300);
+        --accent-ink: #6a5a8c;
+        --card-from: #f5f0fe;
+        --card-to: #e2d5fa;
+    }
+
+    [data-theme='rose'] {
+        --accent: var(--color-rose-500);
+        --accent-strong: var(--color-rose-600);
+        --accent-soft: var(--color-rose-100);
+        --accent-border: var(--color-rose-300);
+        --accent-ink: #a8506f;
+        --card-from: #fef2f6;
+        --card-to: #f9d9e5;
+    }
+
+    [data-theme='butter'] {
+        --accent: var(--color-butter-500);
+        --accent-strong: var(--color-butter-600);
+        --accent-soft: var(--color-butter-100);
+        --accent-border: var(--color-butter-300);
+        --accent-ink: #6f5b2a;
+        --card-from: #fffbec;
+        --card-to: #fcecc0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-[#eaf4da] font-sans text-ink antialiased;
+    }
+
+    :focus-visible {
+        @apply outline-3 outline-offset-2 outline-lilac-500;
+    }
+}
+
+@layer components {
+    .title-outline {
+        color: #fff;
+        -webkit-text-stroke: 0.06em #4f7f22;
+        paint-order: stroke fill;
+        text-shadow: 0 5px 0 rgb(70 110 25 / 0.3);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .float-slow {
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .float-slower {
+        animation: float 8s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+        50% {
+            transform: translateY(-8px);
+        }
+    }
+}
