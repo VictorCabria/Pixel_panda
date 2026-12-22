@@ -62,28 +62,9 @@
         </div>
 
         {{-- Welcome cloud --}}
-        <div class="relative mx-auto -mt-3 md:h-[150px]">
-            <svg class="pointer-events-none absolute top-0 left-1/2 hidden h-[150px] w-[1440px] max-w-none -translate-x-1/2 overflow-visible drop-shadow-[0_6px_10px_rgb(90_130_40/0.16)] md:block" viewBox="0 0 1440 150" aria-hidden="true">
-                <defs>
-                    <linearGradient id="welcome-cloud" x1="0" y1="0" x2="0" y2="150" gradientUnits="userSpaceOnUse">
-                        <stop offset=".5" stop-color="#fffefa" />
-                        <stop offset="1" stop-color="#f5f8ee" />
-                    </linearGradient>
-                </defs>
-                {{-- puffy cloud on top, smooth wavy base and wing-like tips --}}
-                <g fill="url(#welcome-cloud)">
-                    <path d="M190 120 C 240 95 300 68 360 50 C 370 28 400 14 430 16 C 455 18 470 26 478 34 C 520 12 620 4 720 4 C 820 4 920 12 962 34 C 972 24 990 16 1012 16 C 1044 16 1070 30 1082 48 C 1140 62 1210 82 1260 110 C 1210 90 1160 78 1110 76 C 1090 76 1080 84 1076 96 C 1060 120 990 132 900 136 C 840 138 800 132 760 136 C 740 138 720 142 700 140 C 650 134 600 140 540 136 C 460 132 380 124 364 100 C 356 88 330 84 300 88 C 260 94 220 106 190 120 Z" />
-                    <circle cx="420" cy="50" r="42" />
-                    <circle cx="500" cy="30" r="48" />
-                    <circle cx="575" cy="22" r="42" />
-                    <circle cx="660" cy="16" r="44" />
-                    <circle cx="750" cy="14" r="46" />
-                    <circle cx="840" cy="18" r="44" />
-                    <circle cx="930" cy="28" r="48" />
-                    <circle cx="1012" cy="44" r="44" />
-                    <circle cx="1068" cy="60" r="34" />
-                </g>
-            </svg>
+        <div class="relative mx-auto -mt-3 md:h-[165px]">
+            <img src="{{ asset('images/decor/welcome-cloud.webp') }}" alt="" width="2480" height="395"
+                class="pointer-events-none absolute -top-7 left-1/2 hidden w-[1240px] max-w-none -translate-x-1/2 drop-shadow-[0_6px_10px_rgb(90_130_40/0.16)] md:block">
 
             <div class="relative mt-6 rounded-[2.5rem] bg-[#fffef9] px-5 py-5 text-center shadow-soft md:mt-0 md:bg-transparent md:px-0 md:pt-[30px] md:pb-0 md:shadow-none">
                 <div class="flex items-center justify-center gap-4">
