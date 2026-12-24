@@ -15,6 +15,13 @@
 
     <link rel="icon" href="{{ asset('images/decor/paw.svg') }}" type="image/svg+xml">
 
+    {{-- before the first paint, so a paused breeze never starts moving --}}
+    <script>
+        try {
+            document.documentElement.toggleAttribute('data-breeze-paused', localStorage.getItem('breeze') === 'paused');
+        } catch {}
+    </script>
+
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>

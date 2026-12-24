@@ -27,7 +27,7 @@
             fill="url(#card-fill-{{ $category->value }})" stroke="#ffffff" stroke-width="9" vector-effect="non-scaling-stroke" stroke-linejoin="round" />
     </svg>
 
-    <x-flower class="absolute -top-6 -left-4 z-10 size-[4.75rem] drop-shadow-[0_3px_6px_rgb(80_110_40/0.25)] transition duration-500 group-hover:rotate-[72deg]"
+    <x-flower class="breeze-flower absolute -top-6 -left-4 z-10 size-[4.75rem] drop-shadow-[0_3px_6px_rgb(80_110_40/0.25)] transition duration-500 group-hover:rotate-[72deg]"
         :petals="$flowerColors[$category->theme()]" center="#ffffff" outline="#ffffff" />
 
     <div class="relative flex h-full flex-col items-center px-6 pt-3 pb-5 text-center transition duration-300 group-hover:-translate-y-1.5">
@@ -47,7 +47,7 @@
             <span class="absolute top-[52%] right-1 h-1 w-4 rotate-45 rounded-full bg-leaf-500"></span>
         </div>
 
-        <img src="{{ asset($category->illustration()) }}" alt="" width="566" height="349" loading="lazy" class="-mt-3 w-full max-w-[17.5rem]">
+        <img src="{{ asset($category->illustration()) }}" alt="" width="566" height="349" loading="lazy" class="float-slow -mt-3 w-full max-w-[17.5rem]">
 
         <p class="flex-1 leading-snug text-(--accent-ink)">{{ $category->description() }}</p>
 
