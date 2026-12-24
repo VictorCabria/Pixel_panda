@@ -95,6 +95,23 @@
     }
 }
 
+.scene-disc {
+    border-radius: 50%;
+    mask-image: radial-gradient(closest-side, #000 80%, transparent);
+}
+
+.wind,
+.wind-petal,
+.breeze-toggle,
+[data-breeze-paused] .breeze-toggle-pause,
+:root:not([data-breeze-paused]) .breeze-toggle-play {
+    display: none;
+}
+
+[data-breeze-paused] * {
+    animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .float-slow {
         animation: float 6s ease-in-out infinite;
@@ -107,6 +124,145 @@
     @keyframes float {
         50% {
             transform: translateY(-8px);
+        }
+    }
+
+    /*
+     * Breeze: all of these share one 6s gust. Scene sprites offset it with an
+     * inline animation-delay so the wind travels across the page.
+     */
+    .breeze-sway,
+    .breeze-flower,
+    .breeze-bend,
+    .breeze-tulip {
+        animation: breeze-sway 6s ease-in-out infinite;
+    }
+
+    .breeze-sway {
+        --sway: 3deg;
+    }
+
+    .breeze-flower {
+        --sway: 14deg;
+    }
+
+    .breeze-tulip {
+        --sway: 4deg;
+    }
+
+    .breeze-bend {
+        animation-name: breeze-bend;
+    }
+
+    .cloud-drift {
+        animation: cloud-drift 16s ease-in-out infinite alternate;
+    }
+
+    .wind {
+        display: block;
+        opacity: 0;
+        animation: wind 7.5s ease-in-out infinite;
+    }
+
+    /* Without motion there is nothing to pause, so the button only exists here. */
+    .breeze-toggle:not([hidden]) {
+        display: inline-flex;
+    }
+
+    .wind-petal {
+        display: block;
+        position: absolute;
+        left: 0;
+        border-radius: 100% 0;
+        opacity: 0.9;
+        animation: wind-petal 20s linear infinite;
+    }
+
+    @keyframes breeze-sway {
+        0%,
+        100% {
+            transform: rotate(calc(var(--sway) * -0.4));
+        }
+
+        30% {
+            transform: rotate(var(--sway));
+        }
+
+        48% {
+            transform: rotate(calc(var(--sway) * 0.45));
+        }
+
+        64% {
+            transform: rotate(calc(var(--sway) * 0.85));
+        }
+    }
+
+    @keyframes breeze-bend {
+        0%,
+        100% {
+            transform: skewX(5deg);
+        }
+
+        30% {
+            transform: skewX(-16deg);
+        }
+
+        48% {
+            transform: skewX(-6deg);
+        }
+
+        64% {
+            transform: skewX(-13deg);
+        }
+    }
+
+    @keyframes cloud-drift {
+        from {
+            transform: translateX(-25%);
+        }
+
+        to {
+            transform: translateX(45%);
+        }
+    }
+
+    @keyframes wind {
+        0% {
+            opacity: 0;
+            transform: translateX(-40%) scaleX(0.4);
+        }
+
+        15%,
+        35% {
+            opacity: 0.6;
+        }
+
+        50%,
+        100% {
+            opacity: 0;
+            transform: translateX(150%);
+        }
+    }
+
+    @keyframes wind-petal {
+        0% {
+            transform: translate(-5vw, 0) rotate(0deg);
+        }
+
+        25% {
+            transform: translate(24vw, 45px) rotate(200deg);
+        }
+
+        50% {
+            transform: translate(52vw, 10px) rotate(340deg);
+        }
+
+        75% {
+            transform: translate(78vw, 80px) rotate(560deg);
+        }
+
+        100% {
+            transform: translate(105vw, 50px) rotate(720deg);
         }
     }
 }

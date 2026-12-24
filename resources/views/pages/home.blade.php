@@ -18,12 +18,14 @@
                     <defs>
                         <linearGradient id="badge-leaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a3cc45" /><stop offset="1" stop-color="#cde77f" /></linearGradient>
                     </defs>
-                    <path d="M318 64 C 330 44 344 26 360 8" stroke="#a9cf4e" stroke-width="4" fill="none" stroke-linecap="round" />
-                    <g fill="url(#badge-leaf)">
-                        <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(358 10) rotate(-60) scale(1.4)" />
-                        <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(346 28) rotate(-15) scale(1.4)" />
-                        <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(334 44) rotate(-120) scale(1.25)" />
-                        <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(326 58) rotate(5) scale(1.1)" />
+                    <g class="breeze-sway origin-[318px_64px]">
+                        <path d="M318 64 C 330 44 344 26 360 8" stroke="#a9cf4e" stroke-width="4" fill="none" stroke-linecap="round" />
+                        <g fill="url(#badge-leaf)">
+                            <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(358 10) rotate(-60) scale(1.4)" />
+                            <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(346 28) rotate(-15) scale(1.4)" />
+                            <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(334 44) rotate(-120) scale(1.25)" />
+                            <path d="M0 0 C 8 -10 24 -13 40 -6 C 28 5 12 7 0 0 Z" transform="translate(326 58) rotate(5) scale(1.1)" />
+                        </g>
                     </g>
                     <g fill="url(#badge-green)">
                         <circle cx="200" cy="72" r="70" />
@@ -47,8 +49,8 @@
                         <span class="block pl-4 text-7xl sm:text-[5.25rem]">Panda</span>
                     </h1>
                     <img src="{{ asset('images/decor/paw.svg') }}" alt="" class="absolute top-3 right-0 size-14 rotate-12 sm:right-1">
-                    <x-flower class="absolute top-8 -left-1 size-9" />
-                    <x-flower class="absolute right-0 bottom-10 size-8" />
+                    <x-flower class="breeze-flower absolute top-8 -left-1 size-9" />
+                    <x-flower class="breeze-flower absolute right-0 bottom-10 size-8" />
                     <svg class="absolute bottom-4 left-4 size-10" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 36 C 12 22 20 12 32 6 C 28 20 20 30 10 36 Z M10 34 C 4 26 4 16 8 8 C 16 16 16 26 10 34 Z" fill="#d9f0b8" /></svg>
                 </div>
 
@@ -68,9 +70,9 @@
 
             <div class="relative mt-6 rounded-[2.5rem] bg-[#fffef9] px-5 py-5 text-center shadow-soft md:mt-0 md:bg-transparent md:px-0 md:pt-[30px] md:pb-0 md:shadow-none">
                 <div class="flex items-center justify-center gap-4">
-                    <x-flower class="hidden size-9 md:block" petals="#f7b2c6" center="#ffffff" />
+                    <x-flower class="breeze-flower hidden size-9 md:block" petals="#f7b2c6" center="#ffffff" />
                     <h2 class="text-2xl font-semibold text-[#4b6b2e] md:text-[2.35rem] md:leading-tight">¡Bienvenido a Pixel Panda!</h2>
-                    <x-flower class="hidden size-9 md:block" petals="#f7b2c6" center="#ffffff" />
+                    <x-flower class="breeze-flower hidden size-9 md:block" petals="#f7b2c6" center="#ffffff" />
                 </div>
                 <p class="text-[#4b6b2e] md:text-[1.05rem]">
                     Productos y creaciones llenas de ternura, color y creatividad
@@ -99,7 +101,7 @@
     <div class="mt-6 flex flex-col items-center gap-1 px-4">
         <div class="flex items-center gap-3" aria-hidden="true">
             <span class="h-1 w-5 rotate-[25deg] rounded-full bg-leaf-500"></span>
-            <x-flower class="size-12 drop-shadow" petals="#a8d35a" center="#ffffff" outline="#ffffff" />
+            <x-flower class="breeze-flower size-12 drop-shadow" petals="#a8d35a" center="#ffffff" outline="#ffffff" />
             <span class="h-1 w-5 -rotate-[25deg] rounded-full bg-leaf-500"></span>
         </div>
         <a href="{{ route('categories.index') }}"

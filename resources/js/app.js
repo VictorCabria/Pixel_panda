@@ -39,3 +39,32 @@ document.addEventListener('keydown', (event) => {
         closeAll();
     }
 });
+
+/**
+ * Pause button for the background breeze. The choice is remembered across pages;
+ * the layout restores it before the first paint.
+ */
+const breezeToggle = document.querySelector('[data-breeze-toggle]');
+
+function renderBreezeToggle() {
+    const isPaused = document.documentElement.hasAttribute('data-breeze-paused');
+
+    breezeToggle.querySelector('[data-breeze-label]').textContent = isPaused ? 'Reanudar animaciones' : 'Pausar animaciones';
+}
+
+if (breezeToggle) {
+    breezeToggle.hidden = false;
+    renderBreezeToggle();
+
+    breezeToggle.addEventListener('click', () => {
+        const isPaused = document.documentElement.toggleAttribute('data-breeze-paused');
+
+        try {
+            localStorage.setItem('breeze', isPaused ? 'paused' : 'running');
+        } catch {
+            // Storage can be blocked: the button still works on this page.
+        }
+
+        renderBreezeToggle();
+    });
+}
